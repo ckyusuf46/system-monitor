@@ -1,0 +1,13 @@
+# Build outputs and generated files
+bin/
+obj/
+publish/
+PresentMon-src/
+outputs/
+
+# Executables are excluded except for the embedded PawnIO installer resource
+*.exe
+!Resources/PawnIO_setup.exe
+
+# Local session notes
+PROJECT_NOTES.md
