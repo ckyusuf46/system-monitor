@@ -19,7 +19,7 @@ using LibreHardwareMonitor.Hardware;
 
 internal static class SystemMonitorApp
 {
-    private const string SettingsKey = @"Software\Yusuf\CanliSistemKullanimi";
+    private const string SettingsKey = @"Software\SystemMonitor";
     private const string PawnIoSha256 = "1F519A22E47187F70A1379A48CA604981C4FCF694F4E65B734AAA74A9FBA3032";
     private static Form form;
     private static MenuStrip menu;
@@ -120,7 +120,7 @@ internal static class SystemMonitorApp
                 trayEnabled = Convert.ToInt32(key.GetValue("TrayEnabled", 0)) != 0;
             }
             using (RegistryKey run = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
-                startupEnabled = run != null && run.GetValue("CanliSistemKullanimi") != null;
+                startupEnabled = run != null && run.GetValue("SystemMonitor") != null;
         }
         catch { }
         if (themeMode < 0 || themeMode > 2) themeMode = 0;
@@ -378,9 +378,9 @@ internal static class SystemMonitorApp
             using (RegistryKey run = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
             {
                 if (enabled)
-                    run.SetValue("CanliSistemKullanimi", "\"" + Application.ExecutablePath + "\" --minimized");
+                    run.SetValue("SystemMonitor", "\"" + Application.ExecutablePath + "\" --minimized");
                 else
-                    run.DeleteValue("CanliSistemKullanimi", false);
+                    run.DeleteValue("SystemMonitor", false);
             }
             startupEnabled = enabled;
             if (startupMenuItem != null) startupMenuItem.Checked = enabled;
@@ -981,7 +981,7 @@ internal static class SystemMonitorApp
 
         public static string FilePath
         {
-            get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Yusuf", "CanliSistemKullanimi", "logs", "diagnostics.log"); }
+            get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SystemMonitor", "logs", "diagnostics.log"); }
         }
 
         public static void Write(string level, string source, string message)
